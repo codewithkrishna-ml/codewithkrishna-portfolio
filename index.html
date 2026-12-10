@@ -78,6 +78,38 @@ h2{font-size:clamp(36px,4.5vw,54px)!important;line-height:.98}
   text-shadow:0 0 22px rgba(199,243,107,.12);
 }
 
+
+.hero-kicker{
+  display:inline-flex;
+  position:relative;
+  padding:9px 0 15px;
+  color:transparent!important;
+  background:linear-gradient(100deg,#c7f36b 0%,#efffc4 24%,#ffffff 42%,#c7f36b 58%,#b9a6ff 78%,#c7f36b 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  text-shadow:0 0 18px rgba(199,243,107,.18);
+  animation:heroKickerShine 4.8s linear infinite;
+}
+.hero-kicker:after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:4px;
+  width:88px;
+  height:2px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#c7f36b,#a78bfa,transparent);
+  box-shadow:0 0 12px rgba(199,243,107,.55);
+  animation:heroKickerGlow 2.8s ease-in-out infinite alternate;
+}
+@keyframes heroKickerShine{to{background-position:220% center}}
+@keyframes heroKickerGlow{from{opacity:.62;width:62px}to{opacity:1;width:112px}}
+@media(prefers-reduced-motion:reduce){
+  .hero-kicker,.hero-kicker:after{animation:none}
+  .hero-kicker{background-position:center}
+}
+
 </style>
 </head>
 <body>
@@ -93,7 +125,7 @@ h2{font-size:clamp(36px,4.5vw,54px)!important;line-height:.98}
 <main id="top">
 <section class="wrap hero">
 <div class="hero-copy">
-<div class="eyebrow">PERSONAL PORTFOLIO · PYTHON DEVELOPER</div>
+<div class="eyebrow hero-kicker"><span>PERSONAL PORTFOLIO · PYTHON DEVELOPER</span></div>
 <blockquote class="tagline-quote" aria-label="Personal motto"><span>Age is just a number; code is what defines your logic.</span></blockquote>
 <h1>Krishna <span class="accent italic">Raykwar.</span></h1>
 <p class="hero-subtitle">Building useful things with Python.</p>
